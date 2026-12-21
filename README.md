@@ -1,126 +1,129 @@
-# Traductor de chat para Black Desert Online
+# Black Desert Online Chat Translator
 
-Programa para Windows que traduce el chat de Black Desert Online en los dos sentidos:
+**English** | [Español](README.es.md)
 
-- **Leer:** captura la zona del chat, reconoce el texto con el OCR de Windows y muestra la traducción al español en un panel flotante.
-- **Escribir:** abres un cuadro con una tecla, escribes en español, y el programa traduce el mensaje y lo envía al chat del juego.
+A Windows tool that translates Black Desert Online chat both ways:
 
-> Proyecto no oficial, sin relación con Pearl Abyss. Lee la sección [Riesgos](#riesgos) antes de usarlo.
+- **Read:** captures the chat area of the screen, recognizes the text with Windows OCR and shows the translation in a floating panel.
+- **Write:** press a hotkey, type your message, and the tool translates it and sends it to the game chat.
 
-## Demostración
+> Unofficial project, not affiliated with Pearl Abyss. Please read [Risks](#risks) before using it.
 
-<!-- Al editar este archivo en GitHub, borra esta línea y arrastra aquí demo.mp4 -->
+> **Language note:** right now the tool translates chat **into Spanish** and your messages **from Spanish** (into English, Portuguese, French, German, Russian or Korean), and its interface is in Spanish. Other base languages are not supported yet.
 
+## Demo
 
-## Funciones
+https://github.com/user-attachments/assets/5d94f859-60ab-469e-b85f-b1ee97d3a226
 
-- Teclas activas solo cuando Black Desert tiene el foco; fuera del juego no interfieren.
-- Envío automático al chat (Enter, pegar, Enter) o modo manual que solo copia la traducción al portapapeles.
-- Idiomas de destino al escribir: inglés, portugués, francés, alemán, ruso y coreano.
-- Lectura del chat con varios filtros de imagen para texto de colores (azul de grupo, verde, blanco, rosa) sobre fondos del juego.
-- Panel de traducción movible y redimensionable, con barra de desplazamiento e historial de los últimos 300 mensajes.
-- Cada mensaje se traduce una sola vez (caché) para hacer menos consultas.
-- Funciona con escalado de pantalla de Windows (125 %, 150 %…).
-- Teclas configurables en `atajo.txt`.
+## Features
 
-## Requisitos
+- Hotkeys only work while Black Desert has focus; they don't interfere outside the game.
+- Auto-send to chat (Enter, paste, Enter), or manual mode that only copies the translation to the clipboard.
+- Target languages when writing: English, Portuguese, French, German, Russian and Korean.
+- Chat reading with several image filters for colored text (party blue, green, white, pink) over game backgrounds.
+- Movable, resizable translation panel with a scroll bar and a history of the last 300 messages.
+- Each message is translated only once (cache) to keep requests low.
+- Works with Windows display scaling (125%, 150%…).
+- Configurable hotkeys in `atajo.txt`.
 
-- Windows 10 o 11.
-- Windows PowerShell 5.1 (viene con Windows) y .NET Framework 4.x.
-- El reconocimiento de texto (OCR) de Windows para tu idioma. Normalmente ya está instalado con el idioma del sistema; si no, se añade en **Configuración → Hora e idioma → Idioma**.
-- Conexión a internet (la traducción usa Google Translate).
-- Permisos de administrador, si el juego se ejecuta como administrador.
+## Requirements
 
-## Instalación
+- Windows 10 or 11.
+- Windows PowerShell 5.1 (included with Windows) and .NET Framework 4.x.
+- Windows text recognition (OCR) for your language. It's usually installed with the system language; if not, add it in **Settings → Time & language → Language**.
+- Internet connection (translation uses Google Translate).
+- Administrator rights, if the game runs as administrator.
 
-1. Descarga o clona el repositorio en una carpeta.
-2. Haz doble clic en `Iniciar traductor.cmd` y acepta el permiso de administrador.
-3. Aparece un aviso de inicio y un icono junto al reloj de Windows.
+## Installation
 
-No hace falta instalar nada más.
+1. Download or clone the repository into a folder.
+2. Double-click `Iniciar traductor.cmd` and accept the administrator prompt.
+3. A startup message appears, along with an icon next to the Windows clock.
 
-## Uso
+Nothing else needs to be installed.
 
-Juega en **ventana sin bordes** para que el panel y el cuadro de texto se vean encima del juego.
+## Usage
 
-| Tecla | Acción |
+Play in **borderless window** mode so the panel and the text box appear on top of the game.
+
+| Key | Action |
 |---|---|
-| `F11` | Abrir el cuadro, escribir en español y pulsar Enter para traducir y enviar |
-| `F10` | Activar o parar la lectura del chat |
-| `Esc` | Cancelar el cuadro de escritura |
+| `F11` | Open the text box, type your message and press Enter to translate and send |
+| `F10` | Start or stop reading the chat |
+| `Esc` | Cancel the text box |
 
-- **Primera lectura:** al pulsar `F10` la pantalla se oscurece; arrastra el ratón sobre los mensajes del chat. La zona se guarda en `zona.txt`.
-- **Panel:** arrástralo por la barra superior y cámbiale el tamaño por la esquina inferior derecha. Usa la rueda del ratón o la barra lateral para ver mensajes anteriores.
-- **Enviar:** con el chat del juego cerrado, pulsa `F11`. El mensaje sale por el canal que tengas seleccionado.
+- **First read:** when you press `F10` the screen dims; drag the mouse over the chat messages. The area is saved in `zona.txt`.
+- **Panel:** drag it by the top bar and resize it from the bottom-right corner. Use the mouse wheel or the side bar to see older messages.
+- **Send:** with the game chat closed, press `F11`. The message goes to whichever channel you have selected.
 
-Menú del icono (clic derecho): enviar automáticamente, probar, leer chat, elegir zona del chat, borrar historial, devolver el panel a su sitio y salir.
+Tray icon menu (right-click): auto-send, test, read chat, choose chat area, clear history, reset panel position and exit.
 
-## Configuración
+## Configuration
 
-`atajo.txt` tiene dos líneas: la primera es la tecla para escribir y la segunda la de leer.
+`atajo.txt` has two lines: the first is the hotkey for writing and the second the one for reading.
 
 ```
 F11
 F10
 ```
 
-Acepta combinaciones como `Shift+F9` o `Ctrl+Shift+T`. `Fn` no se puede usar porque Windows no la recibe, y `F12` suele estar reservada por el sistema. Reinicia el traductor después de cambiar el archivo.
+It accepts combinations like `Shift+F9` or `Ctrl+Shift+T`. `Fn` can't be used because Windows never receives it, and `F12` is usually reserved by the system. Restart the translator after changing the file.
 
-Archivos que el programa crea solo:
+Files the program creates on its own:
 
-| Archivo | Contenido |
+| File | Contents |
 |---|---|
-| `zona.txt` | Zona de la pantalla donde está el chat |
-| `panel.txt` | Posición y tamaño del panel |
-| `registro.txt` | Salida de `Diagnostico.cmd` |
+| `zona.txt` | Screen area where the chat is |
+| `panel.txt` | Panel position and size |
+| `registro.txt` | Output of `Diagnostico.cmd` |
 
-## Solución de problemas
+## Troubleshooting
 
-- **No pasa nada al abrirlo:** mira si el icono ya está junto al reloj (también en la flecha `^`). Si lo está, ciérralo desde el icono y ábrelo otra vez.
-- **Una tecla no responde:** pasa el cursor sobre el icono con el juego abierto. Si dice "ocupado", otro programa usa esa tecla; cámbiala en `atajo.txt`.
-- **El panel dice que no se lee texto:** agranda la letra del chat, sube la opacidad de su fondo y vuelve a elegir la zona.
-- **Otros errores:** cierra el traductor y abre `Diagnostico.cmd`. La ventana muestra el error y lo guarda en `registro.txt`.
+- **Nothing happens when opening it:** check whether the icon is already next to the clock (also under the `^` arrow). If it is, close it from the icon and open it again.
+- **A hotkey doesn't respond:** hover over the icon with the game open. If it says "ocupado" (busy), another program uses that key; change it in `atajo.txt`.
+- **The panel says no text is read:** make the chat font bigger, raise its background opacity and choose the area again.
+- **Other errors:** close the translator and open `Diagnostico.cmd`. The window shows the error and saves it to `registro.txt`.
 
-## Cómo funciona
+## How it works
 
-1. Un temporizador comprueba cada 200 ms qué ventana tiene el foco y registra las teclas globales solo mientras es Black Desert.
-2. **Escribir:** el texto se envía a Google Translate; la traducción se copia al portapapeles y, en modo automático, se simulan Enter, `Ctrl+V` y Enter en el juego. Si el juego pierde el foco, el envío se cancela.
-3. **Leer:** cada 2,5 s se captura la zona del chat, se aplican cinco filtros de color, se ejecuta el OCR de Windows sobre cada versión y se combina el mejor resultado de cada renglón. Los mensajes nuevos se comparan con el historial para no repetirlos y se traducen al español.
+1. A timer checks every 200 ms which window has focus and registers the global hotkeys only while it's Black Desert.
+2. **Write:** the text is sent to Google Translate; the translation is copied to the clipboard and, in auto mode, Enter, `Ctrl+V` and Enter are simulated in the game. If the game loses focus, sending is cancelled.
+3. **Read:** every 2.5 s the chat area is captured, five color filters are applied, Windows OCR runs on each version and the best result for each line is kept. New messages are compared with the history to avoid repeats, then translated.
 
-La imagen del chat se procesa en tu PC; solo el texto se envía a Google.
+The chat image is processed on your PC; only the text is sent to Google.
 
-## Herramientas y tecnologías
+## Tools and technologies
 
-**En el programa**
+**In the program**
 
-- **PowerShell 5.1**: arranque, carga de componentes y puente con el OCR.
-- **C# compilado al vuelo** con `Add-Type`: toda la lógica principal.
-- **Windows Forms** (`System.Windows.Forms`, `System.Drawing`): icono de bandeja, cuadro de texto, panel flotante y selector de zona.
-- **API Win32** (`user32.dll`): `RegisterHotKey` para las teclas globales, `GetForegroundWindow` y `SetForegroundWindow` para el foco, `keybd_event` para enviar las teclas al chat, `SetThreadDpiAwarenessContext` para el escalado de pantalla y `GetCursorInfo` para saber si el cursor está visible.
-- **Windows.Media.Ocr** (WinRT): reconocimiento de texto incluido en Windows.
-- **Google Translate**: endpoint público no oficial `translate.googleapis.com` (sin clave de API).
-- **JavaScriptSerializer** (`System.Web.Extensions`): lectura de la respuesta JSON de la traducción.
+- **PowerShell 5.1**: startup, loading components and the bridge to OCR.
+- **C# compiled on the fly** with `Add-Type`: all the main logic.
+- **Windows Forms** (`System.Windows.Forms`, `System.Drawing`): tray icon, text box, floating panel and area selector.
+- **Win32 API** (`user32.dll`): `RegisterHotKey` for global hotkeys, `GetForegroundWindow` and `SetForegroundWindow` for focus, `keybd_event` to send keys to the chat, `SetThreadDpiAwarenessContext` for display scaling and `GetCursorInfo` to know whether the cursor is visible.
+- **Windows.Media.Ocr** (WinRT): text recognition built into Windows.
+- **Google Translate**: unofficial public endpoint `translate.googleapis.com` (no API key).
+- **JavaScriptSerializer** (`System.Web.Extensions`): parsing the translation's JSON response.
 
-**Durante el desarrollo**
+**During development**
 
-- **Claude** (Anthropic) como asistente para escribir y depurar el código.
-- **Mono (`mcs`)** para comprobar que el código C# compila.
-- **PowerShell 7** para validar la sintaxis del script.
-- **Tesseract OCR** y **OpenCV** para probar los filtros de imagen con capturas reales del chat.
-- **Xvfb** para dibujar y revisar el panel sin pantalla.
+- **Claude** (Anthropic) as an assistant to write and debug the code.
+- **Mono (`mcs`)** to check that the C# code compiles.
+- **PowerShell 7** to validate the script syntax.
+- **Tesseract OCR** and **OpenCV** to test the image filters on real chat screenshots.
+- **Xvfb** to render and review the panel without a display.
 
-## Riesgos
+## Risks
 
-- El envío automático simula pulsaciones de teclado en el juego. Pearl Abyss ha sancionado cuentas por usar software de terceros y no hay confirmación oficial de que esto esté permitido. **Úsalo bajo tu responsabilidad.** El modo manual (desmarcar "Enviar automáticamente") no envía teclas al juego.
-- El programa no lee ni modifica la memoria ni los archivos del juego, y no intercepta su tráfico de red.
-- El texto del chat y tus mensajes pasan por Google Translate. El endpoint no es oficial y puede fallar o limitar las consultas.
-- El OCR puede equivocarse con letras pequeñas, fondos cargados o alfabetos que no tengas instalados (por ejemplo coreano o ruso).
+- Auto-send simulates key presses in the game. Pearl Abyss has banned accounts for third-party software, and there's no official confirmation that this is allowed. **Use it at your own risk.** Manual mode (uncheck "Enviar automáticamente") sends no keys to the game.
+- The program doesn't read or modify the game's memory or files, and doesn't intercept its network traffic.
+- Chat text and your messages go through Google Translate. The endpoint is unofficial and may fail or rate-limit requests.
+- OCR can make mistakes with small fonts, busy backgrounds or scripts you don't have installed (for example Korean or Russian).
 
-## Archivos del proyecto
+## Project files
 
-| Archivo | Descripción |
+| File | Description |
 |---|---|
-| `traductor.ps1` | Programa principal |
-| `Iniciar traductor.cmd` | Lo abre como administrador y en segundo plano |
-| `Diagnostico.cmd` | Lo abre mostrando errores y los guarda en `registro.txt` |
-| `atajo.txt` | Teclas configurables |
+| `traductor.ps1` | Main program |
+| `Iniciar traductor.cmd` | Starts it as administrator in the background |
+| `Diagnostico.cmd` | Starts it showing errors and saves them to `registro.txt` |
+| `atajo.txt` | Configurable hotkeys |
