@@ -9,7 +9,8 @@ Programa para Windows que traduce el chat de Black Desert Online en los dos sent
 
 ## Demostración
 
-<!-- Al editar este archivo en GitHub, borra esta línea y arrastra aquí demo.mp4 -->
+
+https://github.com/user-attachments/assets/5d94f859-60ab-469e-b85f-b1ee97d3a226
 
 
 ## Funciones
